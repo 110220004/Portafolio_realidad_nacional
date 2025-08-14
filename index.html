@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Mi Portafolio de Evidencias</title>
+	<!-- Carga de Tailwind CSS -->
+	<script src="https://cdn.tailwindcss.com"></script>
+	<link rel="stylesheet" href="style.css" />
+	<style>
+		/* Fuentes personalizadas */
+		@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+		body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+		html { scroll-behavior: smooth; }
+		/* Utilidades mínimas para el modal */
+		.modal-open { overflow: hidden; }
+	</style>
+</head>
+<body class="text-gray-800">
+
+	<!-- Sección de Portada -->
+	<header id="portada" class="relative bg-gradient-to-r from-blue-600 to-indigo-700 text-white min-h-screen flex items-center justify-center p-8 rounded-b-lg shadow-lg">
+		<div class="text-center space-y-6">
+			<h1 class="text-5xl md:text-6xl font-extrabold tracking-tight drop-shadow-md">
+				Portafolio de Evidencias
+			</h1>
+			<p class="text-2xl md:text-3xl font-light opacity-90">
+				Un Recorrido por mi Aprendizaje y Crecimiento Académico
+			</p>
+			<div class="mt-8 text-xl space-y-2">
+				<p><strong>Nombre:</strong> [Tu Nombre Completo]</p>
+				<p><strong>Asignatura/Curso:</strong> [Nombre de la Asignatura/Curso]</p>
+				<p><strong>Institución:</strong> [Nombre de la Institución]</p>
+				<p><strong>Profesor:</strong> [Nombre del Profesor]</p>
+				<p><strong>Fecha:</strong> [Fecha de Creación/Actualización]</p>
+			</div>
+		</div>
+	</header>
+
+	<!-- Barra de Navegación (Índice) -->
+		<nav id="indice" class="sticky top-0 z-50 bg-white shadow-md py-4 px-6 md:px-12">
+		<div class="container mx-auto flex flex-wrap justify-center md:justify-between items-center">
+						<span class="text-2xl font-bold text-blue-700 hidden md:block">Navegación</span>
+						<ul class="flex flex-wrap justify-center gap-3 md:gap-4 text-sm md:text-lg font-medium">
+								<li><a href="#introduccion" class="text-gray-700 hover:text-blue-600 transition rounded-md py-2 px-3">📋 Introducción</a></li>
+								<li><a href="#evidencias" class="text-gray-700 hover:text-blue-600 transition rounded-md py-2 px-3">📁 Evidencias por Semana</a></li>
+								<li><a href="#integrador" class="text-gray-700 hover:text-blue-600 transition rounded-md py-2 px-3">🧩 Proyecto Integrador</a></li>
+								<li><a href="#productos" class="text-gray-700 hover:text-blue-600 transition rounded-md py-2 px-3">🎯 Productos Principales</a></li>
+								<li><a href="#archivos" class="text-gray-700 hover:text-blue-600 transition rounded-md py-2 px-3">📄 Archivos</a></li>
+								<li><a href="#reflexiones" class="text-gray-700 hover:text-blue-600 transition rounded-md py-2 px-3">💭 Reflexiones</a></li>
+			</ul>
+		</div>
+	</nav>
+
+		<!-- Barra de herramientas: estadísticas e impresión -->
+		<div class="bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/70 border-y border-gray-100">
+			<div class="container mx-auto px-6 md:px-12 py-3 flex flex-wrap items-center gap-3">
+				<div class="flex flex-wrap items-center gap-3 text-sm text-gray-700">
+					<span class="inline-flex items-center gap-1 bg-blue-50 text-blue-700 px-2.5 py-1 rounded-md">📅 Período: <strong class="ml-1">6 mayo – 12 agosto, 2025</strong></span>
+					<span class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-md">🎯 Peso: <strong class="ml-1">25%</strong></span>
+					<span class="inline-flex items-center gap-1 bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-md">📘 Curso: <strong class="ml-1">Realidad Nacional</strong></span>
+				</div>
+				<div class="ml-auto flex items-center gap-2 text-sm">
+					<span class="hidden md:inline text-gray-500">📊 Estadísticas:</span>
+					<span class="bg-gray-50 text-gray-700 px-2 py-1 rounded">Total: <strong id="statsTotal">0</strong></span>
+					<span class="bg-gray-50 text-gray-700 px-2 py-1 rounded">PDF: <strong id="statsPDF">0</strong></span>
+					<span class="bg-gray-50 text-gray-700 px-2 py-1 rounded">PNG: <strong id="statsPNG">0</strong></span>
+					<span class="bg-gray-50 text-gray-700 px-2 py-1 rounded">Semanas c/archivos: <strong id="statsWeeks">0</strong></span>
+					<button id="printBtn" class="ml-2 inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-gray-300 hover:bg-gray-50">🖨️ Imprimir</button>
+				</div>
+			</div>
+		</div>
+
+		<main class="container mx-auto px-6 py-12 md:py-16 space-y-16 md:space-y-24">
+
+				<!-- Introducción -->
+				<section id="introduccion" class="bg-white p-8 md:p-10 rounded-lg shadow-lg">
+						<h2 class="text-4xl font-bold text-blue-700 mb-8 pb-4 border-b-4 border-blue-500">📋 Introducción y Propósito</h2>
+			<div class="space-y-12">
+				<!-- Noticia Ejemplo 1 -->
+				<div class="bg-gray-50 p-6 rounded-md shadow-sm border border-gray-200">
+										<h3 class="text-2xl font-semibold text-gray-900 mb-3">🎯 Objetivo Personal</h3>
+										<p class="text-sm text-gray-500 mb-4">Contexto</p>
+					<div class="mb-4">
+												<img src="https://placehold.co/800x450/e2e8f0/4a5568?text=Portafolio+Digital" alt="Imagen de Introducción" class="w-full h-auto rounded-md shadow-sm mb-4">
+						<p class="text-gray-700 leading-relaxed">
+														A través de este portafolio digital documento mi proceso de aprendizaje, integrando análisis, evidencias semanales y reflexiones.
+						</p>
+					</div>
+										<h4 class="text-xl font-semibold text-blue-600 mb-2">📚 Metodología de Trabajo</h4>
+					<p class="text-gray-800 leading-relaxed">
+												Durante el curso he utilizado diversas estrategias: mapas conceptuales, líneas de tiempo, infografías y análisis crítico de fuentes.
+					</p>
+				</div>
+								<!-- Bloque adicional -->
+				<div class="bg-gray-50 p-6 rounded-md shadow-sm border border-gray-200">
+										<h3 class="text-2xl font-semibold text-gray-900 mb-3">📊 Peso en Calificación Final</h3>
+										<p class="text-gray-800 leading-relaxed">Este portafolio representa una parte de la calificación final del curso.</p>
+				</div>
+			</div>
+		</section>
+
+				<!-- Evidencias por Semana -->
+				<section id="evidencias" class="bg-white p-8 md:p-10 rounded-lg shadow-lg">
+						<div class="flex items-center justify-between mb-6">
+								<h2 class="text-4xl font-bold text-blue-700">📁 Evidencias por Semana</h2>
+								<p class="text-sm text-gray-500">Haz clic en una semana para agregar o ver archivos.</p>
+						</div>
+						<div id="weeksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+								<!-- 15 weeks -->
+                
+								<template id="weekCardTemplate">
+									<div class="rounded-lg border border-gray-200 bg-gray-50 p-4 flex flex-col gap-2">
+										<div class="flex items-center justify-between">
+											<h3 class="font-semibold text-gray-800">Semana X</h3>
+											<span class="text-xs text-gray-600">Archivos: <strong class="week-count">0</strong></span>
+										</div>
+										<div class="flex items-center gap-2 mt-2">
+											<button class="week-add px-2 py-1 rounded-md bg-blue-600 text-white text-sm hover:bg-blue-700">Agregar evidencias</button>
+											<button class="week-view px-2 py-1 rounded-md border border-gray-300 text-sm hover:bg-gray-50">Ver archivos</button>
+										</div>
+									</div>
+								</template>
+
+								<!-- Cards will be generated by script in main.js on DOMContentLoaded clone template, but fallback static if no JS is preferred -->
+								<div class="sr-only">Se generarán tarjetas de semanas automáticamente.</div>
+						</div>
+				</section>
+
+				<!-- Proyecto Integrador -->
+				<section id="integrador" class="bg-white p-8 md:p-10 rounded-lg shadow-lg">
+						<h2 class="text-4xl font-bold text-blue-700 mb-8 pb-4 border-b-4 border-blue-500">🧩 Proyecto Integrador</h2>
+			<div class="space-y-12">
+				<!-- Exposición Ejemplo 1 -->
+				<div class="bg-gray-50 p-6 rounded-md shadow-sm border border-gray-200">
+							<h3 class="text-2xl font-semibold text-gray-900 mb-3">Resumen y Puntos Clave</h3>
+							<p class="text-sm text-gray-500 mb-4">[Fecha]</p>
+							<h4 class="text-xl font-semibold text-blue-600 mb-3">Tus PDFs del Proyecto Integrador</h4>
+							<div class="mb-4 grid grid-cols-1 lg:grid-cols-3 gap-4">
+								<div class="lg:col-span-2">
+									<div id="integradorDrop" class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center bg-white hover:bg-gray-50 transition cursor-pointer">
+										<input id="integradorInput" type="file" accept=".pdf" multiple class="hidden" />
+										<p class="text-gray-700">Arrastra y suelta tus PDF aquí o
+											<button id="integradorBrowse" class="ml-1 inline-flex items-center px-3 py-1.5 rounded-md bg-blue-600 text-white hover:bg-blue-700">Buscar PDF</button>
+										</p>
+										<p class="text-sm text-gray-500 mt-2">Solo PDF. Se guardarán en la carpeta local ./assets/Proyecto Integrador (modo servidor).</p>
+										<div id="integradorNotice" class="hidden mt-3 text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-md p-2"></div>
+									</div>
+								</div>
+								<div>
+									<div class="flex items-center justify-between mb-2">
+										<h5 class="font-semibold text-gray-800">Listado</h5>
+										<button id="integradorRefresh" class="px-2 py-1 rounded-md border border-gray-300 text-sm hover:bg-gray-50">Actualizar</button>
+									</div>
+									<ul id="integradorList" class="space-y-2 text-sm text-gray-700 min-h-[3rem]"></ul>
+								</div>
+							</div>
+										<h4 class="text-xl font-semibold text-blue-600 mb-2">Análisis y Coherencia</h4>
+					<p class="text-gray-800 leading-relaxed">
+												[Contexto y propósito del proyecto, aprendizajes y mejoras futuras.]
+					</p>
+				</div>
+				<!-- Agrega más bloques de exposición según sea necesario -->
+				<div class="bg-gray-50 p-6 rounded-md shadow-sm border border-gray-200">
+										<h3 class="text-2xl font-semibold text-gray-900 mb-3">Otra Evidencia del Proyecto</h3>
+										<p class="text-sm text-gray-500 mb-4">[Fecha]</p>
+										<h4 class="text-xl font-semibold text-blue-600 mb-2">Contenido</h4>
+					<div class="mb-4">
+						<img src="https://placehold.co/800x450/ffe4e6/be185d?text=Diapositiva+Clave" alt="Diapositiva clave de la exposición" class="w-full h-auto rounded-md shadow-sm mb-4">
+						<p class="text-gray-700 leading-relaxed">
+														[Copia y pega el contenido más relevante.]
+						</p>
+					</div>
+										<h4 class="text-xl font-semibold text-blue-600 mb-2">Análisis</h4>
+					<p class="text-gray-800 leading-relaxed">
+												[Análisis complementario.]
+					</p>
+				</div>
+			</div>
+		</section>
+
+				<!-- Productos Principales -->
+				<section id="productos" class="bg-white p-8 md:p-10 rounded-lg shadow-lg">
+						<h2 class="text-4xl font-bold text-blue-700 mb-8 pb-4 border-b-4 border-blue-500">🎯 Productos Principales</h2>
+						<div class="space-y-12">
+								<div class="bg-gray-50 p-6 rounded-md shadow-sm border border-gray-200">
+										<h3 class="text-2xl font-semibold text-gray-900 mb-3">Producto 1</h3>
+										<p class="text-gray-800 leading-relaxed">Describe tu producto principal y su impacto en el aprendizaje.</p>
+								</div>
+								<div class="bg-gray-50 p-6 rounded-md shadow-sm border border-gray-200">
+										<h3 class="text-2xl font-semibold text-gray-900 mb-3">Producto 2</h3>
+										<p class="text-gray-800 leading-relaxed">Describe otro producto clave con evidencias y análisis.</p>
+								</div>
+						</div>
+				</section>
+
+	<!-- Archivos (subida y visor local) -->
+	<section id="archivos" class="bg-white p-8 md:p-10 rounded-lg shadow-lg">
+			<div class="flex items-center justify-between mb-6 gap-4 flex-wrap">
+		<h2 class="text-4xl font-bold text-blue-700">📄 Archivos (PDF/PNG)</h2>
+				<div class="flex items-center gap-2 text-sm text-gray-500">
+					<span class="hidden md:inline">Todo se guarda localmente en tu navegador (IndexedDB)</span>
+				</div>
+			</div>
+
+			<!-- Controles de subida -->
+			<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+				<div class="lg:col-span-2">
+					<div id="dropzone" class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center bg-gray-50 hover:bg-gray-100 transition cursor-pointer">
+						<input id="fileInput" type="file" accept=".pdf,.png" multiple class="hidden" />
+						<p class="text-lg text-gray-700">
+							Arrastra y suelta tus archivos aquí o
+							<button id="browseBtn" class="ml-1 inline-flex items-center px-3 py-1.5 rounded-md bg-blue-600 text-white hover:bg-blue-700">Buscar</button>
+						</p>
+						<p class="text-sm text-gray-500 mt-2">Tipos soportados: PDF y PNG. Tamaño recomendado: ≤ 25MB por archivo.</p>
+					</div>
+				</div>
+				<div class="space-y-3">
+					<label class="block">
+						<span class="text-sm font-semibold text-gray-700">Sección</span>
+						<select id="sectionSelect" class="mt-1 w-full rounded-md border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+							<option value="General">General</option>
+							<option value="Introducción">Introducción</option>
+							<option value="Proyecto Integrador">Proyecto Integrador</option>
+							<option value="Productos Principales">Productos Principales</option>
+							<option value="Reflexiones">Reflexiones</option>
+							<option disabled>──────────</option>
+							<option value="Semana 1">Semana 1</option>
+							<option value="Semana 2">Semana 2</option>
+							<option value="Semana 3">Semana 3</option>
+							<option value="Semana 4">Semana 4</option>
+							<option value="Semana 5">Semana 5</option>
+							<option value="Semana 6">Semana 6</option>
+							<option value="Semana 7">Semana 7</option>
+							<option value="Semana 8">Semana 8</option>
+							<option value="Semana 9">Semana 9</option>
+							<option value="Semana 10">Semana 10</option>
+							<option value="Semana 11">Semana 11</option>
+							<option value="Semana 12">Semana 12</option>
+							<option value="Semana 13">Semana 13</option>
+							<option value="Semana 14">Semana 14</option>
+							<option value="Semana 15">Semana 15</option>
+						</select>
+					</label>
+					<div class="flex gap-2">
+						<button id="clearAllBtn" class="flex-1 px-3 py-2 rounded-md border border-red-200 text-red-700 hover:bg-red-50">Borrar todo</button>
+						<button id="reloadBtn" class="flex-1 px-3 py-2 rounded-md border border-gray-200 text-gray-700 hover:bg-gray-50">Recargar</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- Filtros -->
+			<div class="flex flex-wrap items-center gap-3 mb-4">
+				<div>
+					<label for="filterSection" class="text-sm text-gray-600">Filtrar por sección</label>
+					<select id="filterSection" class="ml-2 rounded-md border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+						<option value="Todos">Todos</option>
+						<option value="General">General</option>
+						<option value="Introducción">Introducción</option>
+						<option value="Proyecto Integrador">Proyecto Integrador</option>
+						<option value="Productos Principales">Productos Principales</option>
+						<option value="Reflexiones">Reflexiones</option>
+						<option disabled>──────────</option>
+						<option value="Semana 1">Semana 1</option>
+						<option value="Semana 2">Semana 2</option>
+						<option value="Semana 3">Semana 3</option>
+						<option value="Semana 4">Semana 4</option>
+						<option value="Semana 5">Semana 5</option>
+						<option value="Semana 6">Semana 6</option>
+						<option value="Semana 7">Semana 7</option>
+						<option value="Semana 8">Semana 8</option>
+						<option value="Semana 9">Semana 9</option>
+						<option value="Semana 10">Semana 10</option>
+						<option value="Semana 11">Semana 11</option>
+						<option value="Semana 12">Semana 12</option>
+						<option value="Semana 13">Semana 13</option>
+						<option value="Semana 14">Semana 14</option>
+						<option value="Semana 15">Semana 15</option>
+					</select>
+				</div>
+				<div>
+					<label for="filterType" class="text-sm text-gray-600">Tipo</label>
+					<select id="filterType" class="ml-2 rounded-md border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+						<option value="Todos">Todos</option>
+						<option value="image/png">Imágenes (PNG)</option>
+						<option value="application/pdf">PDF</option>
+					</select>
+				</div>
+				<div class="ml-auto text-sm text-gray-500">
+					<span id="countInfo">0 elementos</span>
+				</div>
+			</div>
+
+			<!-- Grid de elementos -->
+			<div id="assetsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+		</section>
+
+		<!-- Reflexiones -->
+		<section id="reflexiones" class="bg-white p-8 md:p-10 rounded-lg shadow-lg">
+			<h2 class="text-4xl font-bold text-blue-700 mb-8 pb-4 border-b-4 border-blue-500">💭 Reflexiones</h2>
+			<div class="space-y-6 text-gray-800 leading-relaxed">
+				<p>
+					Este portafolio es una compilación de mi trabajo y aprendizaje a lo largo de [Nombre de la Asignatura/Curso]. A través de las secciones de Noticias, Actividades y Documentos de Exposición, he buscado no solo presentar las evidencias, sino también ofrecer un análisis crítico y una reflexión profunda sobre mi proceso.
+				</p>
+
+				<h3 class="text-2xl font-semibold text-blue-600 mt-6 mb-3">Sobre mi Compromiso y Puntualidad:</h3>
+				<p>
+					A lo largo del curso, me he esforzado por mantener una puntualidad constante en la entrega de todas las tareas y la participación activa en las actividades de clase. Creo que el compromiso con los plazos es fundamental para el éxito académico y profesional, y he puesto en práctica esta disciplina en cada aspecto de mi formación.
+				</p>
+
+				<h3 class="text-2xl font-semibold text-blue-600 mt-6 mb-3">Estética, Creatividad y Organización:</h3>
+				<p>
+					Para la estética y creatividad de este portafolio, he utilizado un diseño visualmente atractivo y fácil de navegar. Se ha mantenido una consistencia en la paleta de colores y las fuentes, buscando un diseño limpio que permita que el contenido sea el protagonista. La organización del contenido sigue una estructura lógica, comenzando con una portada y un índice claros, y progresando a través de las evidencias de aprendizaje de manera secuencial, facilitando la comprensión y la evaluación.
+				</p>
+
+				<h3 class="text-2xl font-semibold text-blue-600 mt-6 mb-3">Profundidad de Análisis, Coherencia y Pensamiento Crítico:</h3>
+				<p>
+					Cada evidencia incluida en este portafolio ha sido acompañada de una profundidad de análisis que va más allá de la mera descripción. He procurado evaluar, conectar y reflexionar sobre el significado de cada actividad o noticia, demostrando mi pensamiento crítico. Se han establecido hilos conductores entre las diferentes secciones para asegurar la coherencia del portafolio, mostrando cómo los conceptos y habilidades aprendidos se interrelacionan y contribuyen a una comprensión integral de la asignatura. Mi objetivo ha sido no solo compilar el trabajo, sino también evidenciar mi capacidad para cuestionar, sintetizar y proponer ideas originales.
+				</p>
+				<p>
+					Agradezco la oportunidad de presentar este portafolio como una muestra de mi dedicación y aprendizaje continuo.
+				</p>
+			</div>
+		</section>
+
+	</main>
+
+	<!-- Pie de página (opcional) -->
+	<footer class="bg-gray-800 text-white text-center p-6 mt-12 rounded-t-lg">
+		<p>&copy; 2024 [Tu Nombre]. Todos los derechos reservados.</p>
+	</footer>
+
+	<!-- Modal de visor -->
+	<div id="viewerModal" class="hidden fixed inset-0 z-[100] items-center justify-center">
+		<div class="absolute inset-0 bg-black/60" aria-hidden="true"></div>
+		<div class="relative bg-white rounded-lg shadow-xl max-w-6xl w-[95vw] h-[85vh] flex flex-col">
+			<div class="flex items-center justify-between p-3 border-b">
+				<h3 id="viewerTitle" class="font-semibold text-lg">Vista previa</h3>
+				<div class="flex gap-2">
+					<a id="viewerDownload" class="px-3 py-1.5 rounded-md bg-blue-600 text-white hover:bg-blue-700" download>Descargar</a>
+					<button id="viewerClose" class="px-3 py-1.5 rounded-md border border-gray-300 hover:bg-gray-50">Cerrar</button>
+				</div>
+			</div>
+			<div id="viewerBody" class="flex-1 overflow-hidden bg-gray-50">
+				<!-- Contenido dinámico: iframe (PDF) o img (PNG) -->
+			</div>
+		</div>
+	</div>
+
+	<script defer src="main.js"></script>
+</body>
+</html>

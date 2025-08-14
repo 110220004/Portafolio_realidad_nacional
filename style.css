@@ -1,0 +1,24 @@
+/* Opcional: ajustes suaves adicionales (Tailwind ya cubre la mayor parte) */
+
+/* Truncar texto a múltiples líneas si Tailwind no estuviese configurado con line-clamp */
+.line-clamp-2 {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	/* Fallbacks */
+	line-clamp: 2;
+	overflow: hidden;
+}
+
+/* Scrollbar sutil en el visor */
+#viewerBody::-webkit-scrollbar { width: 10px; height: 10px; }
+#viewerBody::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 6px; }
+#viewerBody::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Print adjustments similar in spirit to the reference site */
+@media print {
+  nav, #viewerModal, #dropzone, #clearAllBtn, #reloadBtn, #printBtn { display: none !important; }
+  a[href]:after { content: ""; }
+  body { background: #fff !important; }
+}
+

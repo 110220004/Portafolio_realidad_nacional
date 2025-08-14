@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evidencias por Semana</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <header class="bg-white border-b">
+    <div class="container mx-auto px-6 py-4 flex items-center gap-3">
+      <a href="./" class="text-blue-600 hover:underline">← Volver</a>
+      <h1 id="weekTitle" class="text-2xl md:text-3xl font-bold text-blue-700"></h1>
+      <div class="ml-auto flex items-center gap-2 text-sm">
+        <span class="bg-gray-50 text-gray-700 px-2 py-1 rounded">Total: <strong id="wTotal">0</strong></span>
+        <span class="bg-gray-50 text-gray-700 px-2 py-1 rounded">PDF: <strong id="wPDF">0</strong></span>
+        <span class="bg-gray-50 text-gray-700 px-2 py-1 rounded">PNG: <strong id="wPNG">0</strong></span>
+        <button id="wPrint" class="ml-2 inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-gray-300 hover:bg-gray-50">🖨️ Imprimir</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-6 py-8 space-y-8">
+    <section class="bg-white p-6 rounded-lg shadow">
+      <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
+        <h2 class="text-xl font-semibold">Subir evidencias</h2>
+        <div class="text-sm text-gray-500">Sección: <strong id="wSection"></strong></div>
+      </div>
+      <div id="wDrop" class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center bg-white hover:bg-gray-50 transition cursor-pointer">
+        <input id="wInput" type="file" accept=".pdf,.png" multiple class="hidden" />
+        <p class="text-gray-700">Arrastra y suelta tus archivos aquí o
+          <button id="wBrowse" class="ml-1 inline-flex items-center px-3 py-1.5 rounded-md bg-blue-600 text-white hover:bg-blue-700">Buscar</button>
+        </p>
+        <p class="text-sm text-gray-500 mt-2">Tipos soportados: PDF y PNG. Guardado local en ./assets (modo servidor).</p>
+        <div id="wNotice" class="hidden mt-3 text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-md p-2"></div>
+      </div>
+    </section>
+
+    <section class="bg-white p-6 rounded-lg shadow">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-semibold">Archivos</h2>
+        <div class="flex items-center gap-2">
+          <label class="text-sm text-gray-600">Tipo</label>
+          <select id="wType" class="rounded-md border-gray-300 focus:border-blue-500 focus:ring-blue-500 text-sm">
+            <option value="Todos">Todos</option>
+            <option value="image/png">Imágenes (PNG)</option>
+            <option value="application/pdf">PDF</option>
+          </select>
+          <button id="wReload" class="px-2 py-1 rounded-md border border-gray-300 text-sm hover:bg-gray-50">Actualizar</button>
+        </div>
+      </div>
+      <div id="wGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </section>
+  </main>
+
+  <!-- Modal de visor -->
+  <div id="viewerModal" class="hidden fixed inset-0 z-[100] items-center justify-center">
+    <div class="absolute inset-0 bg-black/60" aria-hidden="true"></div>
+    <div class="relative bg-white rounded-lg shadow-xl max-w-6xl w-[95vw] h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between p-3 border-b">
+        <h3 id="viewerTitle" class="font-semibold text-lg">Vista previa</h3>
+        <div class="flex gap-2">
+          <a id="viewerDownload" class="px-3 py-1.5 rounded-md bg-blue-600 text-white hover:bg-blue-700" download>Descargar</a>
+          <button id="viewerClose" class="px-3 py-1.5 rounded-md border border-gray-300 hover:bg-gray-50">Cerrar</button>
+        </div>
+      </div>
+      <div id="viewerBody" class="flex-1 overflow-hidden bg-gray-50"></div>
+    </div>
+  </div>
+
+  <script defer src="week.js"></script>
+</body>
+</html>
